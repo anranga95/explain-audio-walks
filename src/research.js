@@ -132,26 +132,76 @@ export function citedPassages(blocks, docs = []) {
   return passages;
 }
 async function claude(env, payload) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "x-api-key": env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "claude-haiku-5-5",
-      max_tokens: 3600,
-      ...payload,
-      output_config: { ...payload.output_config, effort: "low" },
-    }),
-    signal: AbortSignal.timeout(48000),
-  });
-  if (!r.ok) throw new Error("research_provider_" + r.status);
-  const data = await r.json();
-  if (data.stop_reason !== "end_turn")
-    throw new Error("research_incomplete_" + data.stop_reason);
-  return data.content;
+  env.stage = payload.tools
+    ? "search"
+    : payload.output_config?.format?.schema?.properties?.supported
+      ? "verification"
+      : "composition";
+  while (true) {
+    const remaining = env.deadline - Date.now();
+    if (remaining < 500) throw Error("research_deadline");
+    try {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": env.ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "claude-haiku-5-5",
+          max_tokens: 3600,
+          ...payload,
+          output_config: { ...payload.output_config, effort: "low" },
+        }),
+        signal: AbortSignal.timeout(Math.min(48000, remaining)),
+      });
+      if (!r.ok) throw new Error("research_provider_" + r.status);
+      const data = await r.json();
+      if (
+        data.stop_reason === "pause_turn" &&
+        payload.tools &&
+        !env.retried &&
+        env.deadline - Date.now() > 3000
+      ) {
+        env.retried = true;
+        payload = {
+          ...payload,
+          messages: [
+            ...payload.messages,
+            { role: "assistant", content: data.content },
+          ],
+        };
+        continue;
+      }
+      if (data.stop_reason !== "end_turn")
+        throw new Error("research_incomplete_" + data.stop_reason);
+      if (
+        data.content.some(
+          (b) =>
+            b.content?.type === "web_search_tool_result_error" &&
+            ["unavailable", "too_many_requests"].includes(b.content.error_code),
+        )
+      )
+        throw Error("search_temporarily_unavailable");
+      return data.content;
+    } catch (error) {
+      if (
+        env.retried ||
+        env.deadline - Date.now() < 3000 ||
+        !(
+          error.message === "search_temporarily_unavailable" ||
+          error instanceof TypeError ||
+          error.name === "TimeoutError" ||
+          /^research_provider_(429|5\d\d)$/.test(error.message)
+        )
+      )
+        throw error;
+      env.retried = true;
+      console.warn("Story retry", env.requestId, env.stage, error.message);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+  }
 }
 export async function research(
   env,
@@ -212,7 +262,9 @@ export async function research(
           content:
             "Use web_search first. Find specific facts about " +
             place.name +
-            " in " + place.address + " from primary or local institutional sources. The research topic is " +
+            " in " +
+            place.address +
+            " from primary or local institutional sources. The research topic is " +
             JSON.stringify(question || themes.join(", ")) +
             ". Return six to nine specific supported facts with native search citations for each. If reliable evidence cannot answer, return NO_EVIDENCE.",
         },

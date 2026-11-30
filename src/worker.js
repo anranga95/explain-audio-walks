@@ -72,9 +72,9 @@ export class WalkStore extends DurableObject {
       "CREATE TABLE IF NOT EXISTS presets (id TEXT PRIMARY KEY, route TEXT, updated INTEGER)",
     );
     return this.sql
-      .exec("SELECT route FROM presets ORDER BY updated DESC")
+      .exec("SELECT id,route FROM presets ORDER BY updated DESC")
       .toArray()
-      .map((row) => JSON.parse(row.route));
+      .map((row) => ({ ...JSON.parse(row.route), id: row.id }));
   }
   putPreset(id, route) {
     this.sql.exec(
@@ -142,12 +142,30 @@ export class WalkStore extends DurableObject {
         }
       );
     let result;
+    const context = {
+      ANTHROPIC_API_KEY: this.env.ANTHROPIC_API_KEY,
+      deadline: Date.now() + 78000,
+      retried: false,
+      requestId: crypto.randomUUID(),
+    };
     try {
-      result = await research(this.env, place, opts);
-    } catch (err) {
-      const saved = availableRecording(place, opts);
-      if (saved) return saved;
-      throw err;
+      result = await research(context, place, opts);
+    } catch (error) {
+      console.warn(
+        "Story failed",
+        context.requestId,
+        context.stage,
+        place.id,
+        error.message,
+      );
+      const fallback = availableRecording(place, opts);
+      if (fallback) return fallback;
+      return {
+        problem:
+          "Research for this stop could not finish. Try this stop again. Reference " +
+          context.requestId,
+        status: 503,
+      };
     }
     const record = {
       ...result,

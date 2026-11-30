@@ -1,20 +1,24 @@
 import { themes, interestTags } from "./interests.js";
 import "./style.css";
 import { planTour } from "./planner.js";
-let preferences = null;
+let preferences = null,
+  presetId = null;
 let breaks = {},
   presetStarted = false,
   lastSnapshot = "",
   saveQueue = Promise.resolve();
-function persistPreset() {
-  if (!preferences || !presetStarted) return;
-  const snapshot = JSON.stringify({
-    id: state.session,
+function presetSnapshot() {
+  return JSON.stringify({
+    id: presetId,
     title: state.title,
     stops: state.stops.map((p) => p.id),
     opts: state.opts,
     breaks,
   });
+}
+function persistPreset() {
+  if (!presetId || !presetStarted) return;
+  const snapshot = presetSnapshot();
   if (snapshot === lastSnapshot) return;
   lastSnapshot = snapshot;
   $("#save-status").textContent = "Saving to the shared preset library…";
@@ -571,10 +575,13 @@ function replaceWalk(
   circuit,
   prefs = null,
   savedBreaks = {},
+  existingId = null,
+  alreadySaved = false,
 ) {
   breaks = structuredClone(savedBreaks);
   lastSnapshot = "";
-  presetStarted = false;
+  presetStarted = alreadySaved;
+  presetId = existingId || (prefs ? crypto.randomUUID() : null);
   $("#save-status").textContent =
     "Starting this walk saves it to everyone’s preset library.";
   $("#retry-save").hidden = true;
@@ -589,6 +596,10 @@ function replaceWalk(
   state.circuit = circuit;
   state.title = title;
   state.intro = intro;
+  if (alreadySaved) {
+    lastSnapshot = presetSnapshot();
+    $("#save-status").textContent = "Saved to the shared preset library.";
+  }
   state.running = false;
   state.record = null;
   state.session = crypto.randomUUID();
@@ -708,8 +719,17 @@ async function chooseRecorded() {
             tour.title,
             "Shared community tour",
             false,
-            null,
+            {
+              region: tour.places[0].region || "other",
+              themes: tour.opts.themes,
+              minutes: 45,
+              count: tour.places.length,
+              start: "",
+              must: "",
+            },
             tour.breaks,
+            tour.id,
+            true,
           );
           $("#start").click();
         };
@@ -817,20 +837,31 @@ function buildTour(previous = null, fresh = false) {
               : "Chicago";
       replaceWalk(
         stops,
-        "Your " + city + " walk",
+        draft.presetId ? state.title : "Your " + city + " walk",
         "Planned for " +
           draft.minutes +
           " minutes. Adjust your stops and guide before you start.",
         false,
         draft,
+        draft.presetId ? breaks : {},
+        draft.presetId,
       );
+      if (draft.presetId && draft.wasStarted) {
+        presetStarted = true;
+        persistPreset();
+      }
       if (autoplay) $("#start").click();
       else if (manual && stops.length === 1) openPicker();
     },
   });
 }
 $("#revise").onclick = () =>
-  buildTour({ ...preferences, themes: state.opts.themes });
+  buildTour({
+    ...preferences,
+    themes: state.opts.themes,
+    presetId,
+    wasStarted: presetStarted,
+  });
 $("#home-build").onclick = () => buildTour();
 $("#home-demo").onclick = () => {
   state.opts = { themes: ["History", "Art"], language: "en", style: "warm" };
@@ -1126,6 +1157,10 @@ async function loadStory(question, auto) {
           ? "The lookup is taking longer than expected. Please try again."
           : err.message,
       ) +
+      (presetStarted &&
+      $("#save-status").textContent === "Saved to the shared preset library."
+        ? " Your itinerary is saved."
+        : "") +
       '</p><button class="secondary" id="retry">Try again</button>';
     $("#retry").onclick = () => loadStory(question, auto);
     const resume = document.createElement("button");

@@ -171,7 +171,15 @@ export class WalkStore extends DurableObject {
   }
   async story(k, place, opts, client) {
     const cached = this.read(k);
-    if (cached) return { ...JSON.parse(cached), cached: true };
+    if (cached) {
+      const record=JSON.parse(cached);
+      if(record.mapOnly && record.id.slice(0,2)!==k.slice(0,2)){
+        record.id=k.slice(0,2)+record.id.slice(2);
+        this.save(record.id,JSON.stringify(record),DAY);
+        this.save(k,JSON.stringify(record),600000);
+      }
+      return {...record,cached:true};
+    }
     if (this.inflight.has(k)) return this.inflight.get(k);
     const p = this.createStory(k, place, opts, client).finally(() =>
       this.inflight.delete(k),
@@ -225,7 +233,7 @@ export class WalkStore extends DurableObject {
     }
     if (!result) return failure;
     const id = result.mapOnly
-      ? await hash(k + JSON.stringify(result.passages))
+      ? k.slice(0,2)+(await hash(k + JSON.stringify(result.passages))).slice(2)
       : k;
     const record = {
       ...result,

@@ -1,0 +1,27 @@
+{
+  "place": "obama",
+  "language": "en",
+  "style": "warm",
+  "method": "Recorded tour",
+  "recording": "/tours/obama.mp3",
+  "passages": [
+    {
+      "text": "Inside the main reading room of the Chicago Public Library branch at the Obama Presidential Center, look for a library painted inside the library. In Aliza Nisenbaum’s mural, ordinary readers share the scene with writers including James Baldwin and Robin Wall Kimmerer. Follow the plants and botanical drawings through the composition. They give the painting a second way to picture what a book can do: an idea takes root, grows, and travels. Nisenbaum herself studied at the School of the Art Institute of Chicago.",
+      "sources": [
+        {
+          "url": "https://www.obama.org/visit/campus/art-collection/reading-circles-weaving-dreams-seeding-futures/",
+          "title": "Obama Foundation · Reading circles weaving dreams seeding futures"
+        }
+      ]
+    },
+    {
+      "text": "The story continues outside the children’s area in the reading garden named for environmental writer Rachel Carson. Here you’ll find Book Bird, one of Chicago sculptor Richard Hunt’s last works. The mural and the sculpture offer two different ways to think about reading. One gathers people into a room. The other gives the book a bird’s name and sets it out in the garden.",
+      "sources": [
+        {
+          "url": "https://www.obama.org/visit/campus/courtyards/",
+          "title": "Obama Foundation · Courtyards"
+        }
+      ]
+    }
+  ]
+}

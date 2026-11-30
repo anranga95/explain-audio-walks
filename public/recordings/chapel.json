@@ -1,0 +1,36 @@
+{
+  "place": "chapel",
+  "language": "en",
+  "style": "warm",
+  "method": "Saved introduction · live lookup unavailable",
+  "recording": "/recordings/chapel.mp3",
+  "passages": [
+    {
+      "text": "Look up at Rockefeller Chapel. Its architect, Bertram Grosvenor Goodhue, designed a building that was finished in 1928.",
+      "sources": [
+        {
+          "title": "UChicago · Rockefeller architecture",
+          "url": "https://www.rockefeller.uchicago.edu/the-spaces/rockefeller-architecture/"
+        }
+      ]
+    },
+    {
+      "text": "The walls contain some seventy-two thousand pieces of Indiana limestone.",
+      "sources": [
+        {
+          "title": "UChicago · Rockefeller architecture",
+          "url": "https://www.rockefeller.uchicago.edu/the-spaces/rockefeller-architecture/"
+        }
+      ]
+    },
+    {
+      "text": "Inside, the color overhead comes from ceiling mosaics by Hildreth Meière.",
+      "sources": [
+        {
+          "title": "UChicago · Chapel restoration",
+          "url": "https://civicengagement.uchicago.edu/news/rockefeller-memorial-chapel-restoration-behind-the-scaffolding-of-uchicagos-gothic-masterpiece"
+        }
+      ]
+    }
+  ]
+}

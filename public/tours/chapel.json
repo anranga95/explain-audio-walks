@@ -1,0 +1,27 @@
+{
+  "place": "chapel",
+  "language": "en",
+  "style": "warm",
+  "method": "Recorded tour",
+  "recording": "/tours/chapel.mp3",
+  "passages": [
+    {
+      "text": "Start at the foot of Rockefeller Chapel and let your eye travel up the tower. Architect Bertram Grosvenor Goodhue designed this building, completed in 1928. The tower rises 207 feet. What you can’t see from the sidewalk is how far the building also extends in the other direction. Fifty-six concrete piers carry its enormous weight down to bedrock, some eighty feet below the floor.",
+      "sources": [
+        {
+          "url": "https://www.rockefeller.uchicago.edu/the-spaces/rockefeller-architecture/",
+          "title": "University of Chicago · Rockefeller architecture"
+        }
+      ]
+    },
+    {
+      "text": "Now look at the stonework as an artist might. The arms of nine universities appear on the exterior. Inside, muralist Hildreth Meière brought color overhead with a vaulted ceiling of glazed tile. If you could bring only one detail home from this walk, which would you sketch: the outline of the tower, or that pattern of color?",
+      "sources": [
+        {
+          "url": "https://civicengagement.uchicago.edu/news/rockefeller-memorial-chapel-restoration-behind-the-scaffolding-of-uchicagos-gothic-masterpiece",
+          "title": "University of Chicago · Rockefeller memorial chapel restoration behind the scaffolding of uchicagos gothic masterpiece"
+        }
+      ]
+    }
+  ]
+}

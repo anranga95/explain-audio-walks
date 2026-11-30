@@ -1,0 +1,821 @@
+{
+  "places": {
+    "cloud": {
+      "id": "cloud",
+      "name": "Cloud Gate (The Bean)",
+      "address": "Millennium Park, Chicago",
+      "lat": 41.8826813,
+      "lng": -87.6233399,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "crown": {
+      "id": "crown",
+      "name": "Crown Fountain",
+      "address": "Millennium Park, Chicago",
+      "lat": 41.8815886,
+      "lng": -87.623753,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "pritzker": {
+      "id": "pritzker",
+      "name": "Pritzker Pavilion",
+      "address": "100 N Columbus Dr",
+      "lat": 41.8835322,
+      "lng": -87.6218916,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "music",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "cultural": {
+      "id": "cultural",
+      "name": "Chicago Cultural Center",
+      "address": "78 E Washington St",
+      "lat": 41.8838628,
+      "lng": -87.6248023,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "lions": {
+      "id": "lions",
+      "name": "Art Institute lions",
+      "address": "111 S Michigan Ave",
+      "lat": 41.879605,
+      "lng": -87.6230716,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "buckingham": {
+      "id": "buckingham",
+      "name": "Buckingham Fountain",
+      "address": "301 S Columbus Dr",
+      "lat": 41.875802,
+      "lng": -87.6189718,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "theatre": {
+      "id": "theatre",
+      "name": "Chicago Theatre",
+      "address": "175 N State St",
+      "lat": 41.8854968,
+      "lng": -87.6271883,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "willis": {
+      "id": "willis",
+      "name": "Willis Tower",
+      "address": "233 S Wacker Dr",
+      "lat": 41.878738,
+      "lng": -87.6359612,
+      "themes": [
+        "architecture",
+        "history",
+        "quirky facts",
+        "sustainability"
+      ],
+      "region": "loop"
+    },
+    "pier": {
+      "id": "pier",
+      "name": "Navy Pier",
+      "address": "600 E Grand Ave",
+      "lat": 41.8917999,
+      "lng": -87.6041447,
+      "themes": [
+        "architecture",
+        "history",
+        "quirky facts",
+        "environment"
+      ],
+      "region": "loop"
+    },
+    "chapel": {
+      "id": "chapel",
+      "name": "Rockefeller Chapel",
+      "address": "5850 S Woodlawn Ave",
+      "lat": 41.78821,
+      "lng": -87.59704,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "music",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "robie": {
+      "id": "robie",
+      "name": "Robie House",
+      "address": "5757 S Woodlawn Ave",
+      "lat": 41.7897893,
+      "lng": -87.595994,
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "bond": {
+      "id": "bond",
+      "name": "Bond Chapel",
+      "address": "1050 E 59th St",
+      "lat": 41.7886546,
+      "lng": -87.6004378,
+      "themes": [
+        "architecture",
+        "history"
+      ],
+      "region": "campus"
+    },
+    "oriental": {
+      "id": "oriental",
+      "name": "Oriental Institute Museum",
+      "address": "1155 E 58th St",
+      "lat": 41.7892454,
+      "lng": -87.597718,
+      "themes": [
+        "art",
+        "history",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "mansueto": {
+      "id": "mansueto",
+      "name": "Mansueto Library",
+      "address": "1100 E 57th St",
+      "lat": 41.7919681,
+      "lng": -87.6008875,
+      "themes": [
+        "architecture",
+        "history",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "regenstein": {
+      "id": "regenstein",
+      "name": "Regenstein Library",
+      "address": "1100 E 57th St",
+      "lat": 41.792162,
+      "lng": -87.5999701,
+      "themes": [
+        "architecture",
+        "history",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "smart": {
+      "id": "smart",
+      "name": "Smart Museum of Art",
+      "address": "5550 S Greenwood Ave",
+      "lat": 41.7935122,
+      "lng": -87.6001865,
+      "themes": [
+        "art",
+        "history"
+      ],
+      "region": "campus"
+    },
+    "symphony": {
+      "id": "symphony",
+      "name": "Symphony Center",
+      "address": "220 S Michigan Ave",
+      "lat": 41.8789844,
+      "lng": -87.625093,
+      "themes": [
+        "architecture",
+        "history",
+        "music",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "auditorium": {
+      "id": "auditorium",
+      "name": "Auditorium Theatre",
+      "address": "50 E Ida B. Wells Dr",
+      "lat": 41.8760769,
+      "lng": -87.6252708,
+      "themes": [
+        "architecture",
+        "history",
+        "music",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "opera": {
+      "id": "opera",
+      "name": "Civic Opera House",
+      "address": "20 N Wacker Dr",
+      "lat": 41.8827112,
+      "lng": -87.6374724,
+      "themes": [
+        "architecture",
+        "history",
+        "music",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "buddy": {
+      "id": "buddy",
+      "name": "Buddy Guy's Legends",
+      "address": "700 S Wabash Ave",
+      "lat": 41.8729625,
+      "lng": -87.6264641,
+      "themes": [
+        "history",
+        "music",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "logan": {
+      "id": "logan",
+      "name": "Logan Center for the Arts",
+      "address": "915 E 60th St",
+      "lat": 41.7853649,
+      "lng": -87.6039333,
+      "themes": [
+        "architecture",
+        "art",
+        "music"
+      ],
+      "region": "campus"
+    },
+    "court": {
+      "id": "court",
+      "name": "Court Theatre",
+      "address": "5535 S Ellis Ave",
+      "lat": 41.7940272,
+      "lng": -87.6008627,
+      "themes": [
+        "architecture",
+        "history",
+        "music"
+      ],
+      "region": "campus"
+    },
+    "uno": {
+      "id": "uno",
+      "name": "Pizzeria Uno",
+      "address": "29 E Ohio St",
+      "lat": 41.8922917,
+      "lng": -87.6269072,
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "billy": {
+      "id": "billy",
+      "name": "Billy Goat Tavern",
+      "address": "430 N Michigan Ave",
+      "lat": 41.8902532,
+      "lng": -87.624789,
+      "themes": [
+        "food",
+        "history",
+        "quirky facts",
+        "sports"
+      ],
+      "region": "loop"
+    },
+    "portillo": {
+      "id": "portillo",
+      "name": "Portillo's",
+      "address": "100 W Ontario St",
+      "lat": 41.8934646,
+      "lng": -87.6315237,
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "garrett": {
+      "id": "garrett",
+      "name": "Garrett Popcorn Shops",
+      "address": "625 N Michigan Ave",
+      "lat": 41.8932116,
+      "lng": -87.6236328,
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ],
+      "region": "loop"
+    },
+    "valois": {
+      "id": "valois",
+      "name": "Valois",
+      "address": "1518 E 53rd St",
+      "lat": 41.7996838,
+      "lng": -87.5883288,
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "medici": {
+      "id": "medici",
+      "name": "Medici on 57th",
+      "address": "1327 E 57th St",
+      "lat": 41.7912185,
+      "lng": -87.5937468,
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ],
+      "region": "campus"
+    },
+    "obama": {
+      "id": "obama",
+      "name": "Obama Presidential Center Library",
+      "address": "6021 S. Stony Island Avenue",
+      "lat": 41.78536,
+      "lng": -87.5858,
+      "region": "campus",
+      "themes": [
+        "history",
+        "architecture",
+        "art",
+        "politics",
+        "sustainability"
+      ],
+      "aliases": [
+        "Obama presidential library",
+        "Obama Presidential Center",
+        "Obama library",
+        "Barack Obama library"
+      ]
+    },
+    "andohalo": {
+      "id": "andohalo",
+      "name": "Andohalo Cathedral",
+      "lat": -18.91778,
+      "lng": 47.53056,
+      "themes": [
+        "architecture",
+        "art"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "andafiavaratra": {
+      "id": "andafiavaratra",
+      "name": "Andafiavaratra Palace",
+      "lat": -18.92083,
+      "lng": 47.53306,
+      "themes": [
+        "art",
+        "history",
+        "politics"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "rova": {
+      "id": "rova",
+      "name": "Rova of Antananarivo",
+      "lat": -18.92365,
+      "lng": 47.53202,
+      "themes": [
+        "architecture",
+        "history",
+        "politics"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "garden": {
+      "id": "garden",
+      "name": "Andohalo Square",
+      "lat": -18.9182,
+      "lng": 47.5319,
+      "themes": [
+        "local stories",
+        "history",
+        "nature"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "ambatonakanga": {
+      "id": "ambatonakanga",
+      "name": "Ambatonakanga Memorial Church",
+      "lat": -18.91389,
+      "lng": 47.52806,
+      "themes": [
+        "local stories",
+        "architecture"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "photomuseum": {
+      "id": "photomuseum",
+      "name": "Madagascar Photography Museum",
+      "lat": -18.9194,
+      "lng": 47.5346,
+      "themes": [
+        "art",
+        "history"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "anosy": {
+      "id": "anosy",
+      "name": "Lake Anosy",
+      "lat": -18.9169,
+      "lng": 47.5212,
+      "themes": [
+        "local stories",
+        "history",
+        "nature",
+        "environment"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "soarano": {
+      "id": "soarano",
+      "name": "Soarano Railway Station",
+      "lat": -18.9034,
+      "lng": 47.5212,
+      "themes": [
+        "architecture",
+        "history"
+      ],
+      "region": "tana",
+      "address": "Antananarivo, Madagascar"
+    },
+    "gateway": {
+      "id": "gateway",
+      "name": "Gateway of India",
+      "lat": 18.922,
+      "lng": 72.8347,
+      "themes": [
+        "history",
+        "architecture",
+        "politics"
+      ],
+      "region": "bombay",
+      "address": "Mumbai, India"
+    },
+    "csmvs": {
+      "id": "csmvs",
+      "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+      "lat": 18.9269,
+      "lng": 72.8326,
+      "themes": [
+        "art",
+        "history"
+      ],
+      "region": "bombay",
+      "address": "Mumbai, India"
+    },
+    "jehangir": {
+      "id": "jehangir",
+      "name": "Jehangir Art Gallery",
+      "lat": 18.9278,
+      "lng": 72.8317,
+      "themes": [
+        "art",
+        "local stories"
+      ],
+      "region": "bombay",
+      "address": "Mumbai, India"
+    },
+    "sassoon": {
+      "id": "sassoon",
+      "name": "David Sassoon Library",
+      "lat": 18.9278,
+      "lng": 72.831,
+      "themes": [
+        "architecture",
+        "history"
+      ],
+      "region": "bombay",
+      "address": "Mumbai, India"
+    },
+    "regal": {
+      "id": "regal",
+      "name": "Regal Cinema",
+      "lat": 18.9248,
+      "lng": 72.8322,
+      "themes": [
+        "architecture",
+        "local stories"
+      ],
+      "region": "bombay",
+      "address": "Mumbai, India"
+    }
+  },
+  "walks": [
+    {
+      "name": "Quick Bean Break",
+      "stops": [
+        "cloud",
+        "crown"
+      ],
+      "themes": [
+        "art",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "Millennium Park Walk",
+      "stops": [
+        "cloud",
+        "crown",
+        "pritzker"
+      ],
+      "themes": [
+        "art",
+        "music",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "Loop Highlights",
+      "stops": [
+        "cloud",
+        "cultural",
+        "lions"
+      ],
+      "themes": [
+        "art",
+        "history"
+      ]
+    },
+    {
+      "name": "Art & Architecture Mix",
+      "stops": [
+        "cloud",
+        "cultural",
+        "lions"
+      ],
+      "themes": [
+        "art",
+        "architecture"
+      ]
+    },
+    {
+      "name": "Skyscrapers & Landmarks",
+      "stops": [
+        "willis",
+        "opera",
+        "auditorium",
+        "cultural"
+      ],
+      "themes": [
+        "architecture",
+        "history"
+      ]
+    },
+    {
+      "name": "Loop Music & Stage",
+      "stops": [
+        "symphony",
+        "auditorium",
+        "opera",
+        "pritzker"
+      ],
+      "themes": [
+        "music",
+        "history",
+        "architecture"
+      ]
+    },
+    {
+      "name": "Blues & Brass Downtown",
+      "stops": [
+        "buddy",
+        "symphony",
+        "pritzker"
+      ],
+      "themes": [
+        "music",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "Deep Dish & Hot Dogs",
+      "stops": [
+        "uno",
+        "portillo",
+        "billy"
+      ],
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "Michigan Avenue Bites",
+      "stops": [
+        "billy",
+        "garrett",
+        "uno"
+      ],
+      "themes": [
+        "food",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "History Along the Lake",
+      "stops": [
+        "buckingham",
+        "pier",
+        "lions",
+        "theatre"
+      ],
+      "themes": [
+        "history"
+      ]
+    },
+    {
+      "name": "Locals' Chicago",
+      "stops": [
+        "lions",
+        "pier"
+      ],
+      "themes": [
+        "history",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "Chicago in Half a Day",
+      "stops": [
+        "willis",
+        "opera",
+        "auditorium",
+        "symphony",
+        "cultural",
+        "lions",
+        "cloud",
+        "crown",
+        "pritzker",
+        "buckingham"
+      ],
+      "themes": [
+        "architecture",
+        "art",
+        "history",
+        "music",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "UChicago Campus Classics",
+      "stops": [
+        "chapel",
+        "robie",
+        "mansueto"
+      ],
+      "themes": [
+        "architecture",
+        "history"
+      ]
+    },
+    {
+      "name": "Frank Lloyd Wright & Friends",
+      "stops": [
+        "robie",
+        "chapel",
+        "bond",
+        "logan"
+      ],
+      "themes": [
+        "architecture"
+      ]
+    },
+    {
+      "name": "Campus Science & Stories",
+      "stops": [
+        "regenstein",
+        "oriental",
+        "smart"
+      ],
+      "themes": [
+        "history",
+        "quirky facts",
+        "art"
+      ]
+    },
+    {
+      "name": "Campus Stage & Sound",
+      "stops": [
+        "chapel",
+        "court",
+        "logan"
+      ],
+      "themes": [
+        "music",
+        "architecture",
+        "history"
+      ]
+    },
+    {
+      "name": "Art on Campus",
+      "stops": [
+        "smart",
+        "oriental",
+        "logan"
+      ],
+      "themes": [
+        "art"
+      ]
+    },
+    {
+      "name": "Hyde Park Bites",
+      "stops": [
+        "medici",
+        "valois"
+      ],
+      "themes": [
+        "food",
+        "history",
+        "quirky facts"
+      ]
+    },
+    {
+      "name": "UChicago in Half a Day",
+      "stops": [
+        "regenstein",
+        "mansueto",
+        "chapel",
+        "bond",
+        "robie",
+        "oriental",
+        "smart",
+        "logan",
+        "court",
+        "medici"
+      ],
+      "themes": [
+        "architecture",
+        "history",
+        "art",
+        "music",
+        "quirky facts",
+        "food"
+      ]
+    }
+  ]
+}

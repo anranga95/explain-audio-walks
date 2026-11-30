@@ -1,0 +1,27 @@
+{
+  "place": "bond",
+  "language": "en",
+  "style": "warm",
+  "method": "Recorded tour",
+  "recording": "/tours/bond.mp3",
+  "passages": [
+    {
+      "text": "At Bond Chapel, look toward the neighboring building, Swift Hall. Both are the work of the same architects, Coolidge and Hodgdon. It is easy to read the chapel as part of a single university plan. The story of who gave it, though, is a family story. Mrs. Joseph Bond gave the chapel in memory of her husband, a former trustee of the Baptist Theological Union.",
+      "sources": [
+        {
+          "url": "https://www.rockefeller.uchicago.edu/the-spaces/bond-chapel/",
+          "title": "University of Chicago · Bond chapel"
+        }
+      ]
+    },
+    {
+      "text": "The stained glass carries another dedication. The Bonds’ daughter, Elfleda, married the scholar Edgar Goodspeed. After she died in 1949, he donated windows in her memory. Take a moment to consider those two gifts together. The building commemorates one member of the family. Light passing through its windows recalls another.",
+      "sources": [
+        {
+          "url": "https://www.rockefeller.uchicago.edu/the-spaces/bond-chapel/",
+          "title": "University of Chicago · Bond chapel"
+        }
+      ]
+    }
+  ]
+}

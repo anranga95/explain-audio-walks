@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f0" />
+    <meta
+      name="description"
+      content="Make a walking tour around the places and questions you care about."
+    />
+    <title>ExplAIn · Personal audio walks</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="mast">
+        <a class="brand" href="/" aria-label="ExplAIn home"
+          ><img
+            src="/mark.svg"
+            width="33"
+            height="33"
+            alt=""
+          />Expl<span>AI</span>n</a
+        ><span class="edition">Personal audio walks</span>
+      </div>
+      <button class="plain" id="browse" hidden>
+        Browse walks <span aria-hidden="true">⌄</span>
+      </button>
+    </header>
+    <main id="content">
+      <section id="home" class="tour-home" aria-label="Choose a tour">
+        <h1>What would you like<br />to explore?</h1>
+        <div class="home-choices">
+          <button id="home-recorded">
+            <b>Start a pre-generated tour</b
+            ><span>Explore UChicago with a recorded campus guide.</span>
+          </button>
+          <button id="home-build">
+            <b>Build your own tour</b
+            ><span>Plan a Madagascar walk around your interests.</span>
+          </button>
+        </div>
+        <button id="home-demo">
+          <img src="/chapel.jpg" alt="" /><span
+            ><small>Chicago demo</small><b>The campus orientation walk</b
+            ><span
+              >Rockefeller Chapel, Bond Chapel &amp; the Obama Presidential
+              Center Library</span
+            ></span
+          >
+        </button>
+      </section>
+      <div class="workspace" hidden>
+        <section class="planner" id="walk">
+          <div class="walk-cover">
+            <div class="cover-photo"></div>
+            <div class="cover-copy">
+              <div class="location">
+                <span class="location-mark" aria-hidden="true"></span
+                ><span id="place-area">Hyde Park, Chicago</span>
+              </div>
+              <h1 id="walk-title">The chapel walk<span>.</span></h1>
+            </div>
+          </div>
+          <button class="text-action" id="revise" hidden>← Tour preferences</button>
+          <p class="intro" id="intro">
+            Walk around Rockefeller Chapel, then follow your curiosity into the
+            neighborhood.
+          </p>
+          <div id="preset-name" hidden class="form-stack"><label for="tour-name">Name your preset</label><input id="tour-name" maxlength="80"><small id="save-status" role="status"></small><button hidden class="text-action" id="retry-save">Retry saving</button></div>
+          <div class="walk-meta" id="walk-meta">Campus walking loop</div>
+          <div class="route-heading">
+            <h2>Your stops</h2>
+            <button class="text-action" id="add">Add a stop</button>
+          </div>
+          <div id="stops"></div>
+          <button class="suggestion" id="extend">
+            <span class="plus">+</span
+            ><span>Extend to the Obama Presidential Center Library</span>
+          </button>
+          <fieldset class="interests">
+            <legend>Your interests</legend>
+            <div id="interest-list"></div>
+          </fieldset>
+          <div class="actions">
+            <button class="primary" id="start"></button
+            ><button
+              class="settings"
+              id="settings"
+              aria-label="Guide settings"
+              title="Guide settings"
+            ></button>
+          </div>
+          <div class="guide-meta" id="settings-label"></div>
+        </section>
+        <section class="atlas" aria-label="Interactive walking map">
+          <div id="map"></div>
+          <button class="fit-button" id="fit">Fit walk</button
+          ><a class="directions" id="directions" target="_blank" rel="noopener"
+            >Walking directions</a
+          >
+          <div class="attribution">
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener"
+              >© OpenStreetMap contributors</a
+            >
+          </div>
+        </section>
+      </div>
+      <section class="listening" id="listening" hidden tabindex="-1">
+        <div class="player-top">
+          <div>
+            <p class="location" id="now-at"></p>
+            <h2 id="stop-title"></h2>
+          </div>
+
+        </div>
+        <div class="player-grid">
+          <div>
+            <div class="walk-controls"><div id="playback" aria-live="polite"></div>
+            <button id="next" class="primary">Next stop</button></div>
+            <div id="story"></div>
+          </div>
+          <div class="ask-box">
+            <h3>Ask your guide</h3>
+            <form id="ask-form">
+              <label class="sr" for="question">Question about this stop</label
+              ><textarea
+                id="question"
+                maxlength="240"
+                rows="3"
+                placeholder="What would you like to know?"
+              ></textarea
+              ><button class="secondary" id="ask" type="submit">
+                Look it up
+              </button>
+            </form>
+            <button class="prompt" id="prompt"></button>
+          </div>
+        </div>
+        <div class="player-foot">
+          <button id="flag" class="plain">Flag an issue</button
+          ><button id="finish" class="secondary">Finish walk</button>
+        </div>
+      </section>
+      <footer>
+        <span>ExplAIn · Audio walks</span
+        ><button class="plain" id="credits">Map &amp; photo credits</button>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button id="close" class="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "place": "obama",
+  "language": "en",
+  "style": "warm",
+  "method": "Saved introduction · live lookup unavailable",
+  "recording": "/recordings/obama.mp3",
+  "passages": [
+    {
+      "text": "The library at the Obama Presidential Center is a neighborhood branch of the Chicago Public Library.",
+      "sources": [
+        {
+          "title": "Chicago Public Library",
+          "url": "https://www.chipublib.org/locations/90/"
+        }
+      ]
+    },
+    {
+      "text": "A teenager visiting its maker space can try their hand at music production or video editing.",
+      "sources": [
+        {
+          "title": "Obama Foundation · The library",
+          "url": "https://www.obama.org/visit/campus/chicago-public-library/"
+        }
+      ]
+    },
+    {
+      "text": "Look for the mural by Aliza Nisenbaum. It stretches seventy feet across.",
+      "sources": [
+        {
+          "title": "Obama Foundation · The library",
+          "url": "https://www.obama.org/visit/campus/chicago-public-library/"
+        }
+      ]
+    }
+  ]
+}

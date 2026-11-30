@@ -52,6 +52,58 @@ const voices = {
   wildlife: "JBFqnCBsd6RMkjVDRZzb",
   kid: "cgSgspJ2msm6clMCkdW9",
 };
+async function mappedIntroduction(place, lang) {
+  const match = /^osm-([NWR])(\d+)$/.exec(place.id);
+  if (!match) return null;
+  const type = { N: "node", W: "way", R: "relation" }[match[1]],
+    path = type + "/" + match[2];
+  try {
+    const r = await fetch(
+      "https://api.openstreetmap.org/api/0.6/" + path + ".json",
+      { signal: AbortSignal.timeout(3000) },
+    );
+    if (!r.ok) return null;
+    const tags = (await r.json()).elements[0]?.tags;
+    if (
+      !tags?.name ||
+      tags.historic !== "memorial" ||
+      tags.memorial !== "plaque"
+    )
+      return null;
+    const text = {
+      es:
+        "En este punto del recorrido, OpenStreetMap identifica una placa conmemorativa con el nombre «" +
+        tags.name +
+        "». Busca la inscripción en la placa. El mapa confirma el tipo de monumento, pero ofrece pocos detalles sobre su historia.",
+      en:
+        "OpenStreetMap identifies this stop as a memorial plaque named “" +
+        tags.name +
+        "”. Look for the inscription on the plaque. The map confirms the kind of memorial here and gives little detail about its history.",
+      fr:
+        "OpenStreetMap signale ici une plaque commémorative nommée « " +
+        tags.name +
+        " ». Cherchez son inscription. La carte confirme le type de monument et donne peu de détails sur son histoire.",
+    }[lang];
+    return {
+      mapOnly: true,
+      method: "Short map introduction · historical research unavailable",
+      passages: [
+        {
+          text,
+          sources: [
+            {
+              title: "OpenStreetMap · " + tags.name,
+              url: "https://www.openstreetmap.org/" + path,
+              evidence: "historic=memorial · memorial=plaque",
+            },
+          ],
+        },
+      ],
+    };
+  } catch {
+    return null;
+  }
+}
 export class WalkStore extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -148,6 +200,7 @@ export class WalkStore extends DurableObject {
       retried: false,
       requestId: crypto.randomUUID(),
     };
+    let failure;
     try {
       result = await research(context, place, opts);
     } catch (error) {
@@ -160,16 +213,23 @@ export class WalkStore extends DurableObject {
       );
       const fallback = availableRecording(place, opts);
       if (fallback) return fallback;
-      return {
+      failure = {
         problem:
           "Research for this stop could not finish. Try this stop again. Reference " +
           context.requestId,
         status: 503,
       };
     }
+    if (!opts.question && !result?.passages?.length) {
+      result = (await mappedIntroduction(place, opts.language)) || result;
+    }
+    if (!result) return failure;
+    const id = result.mapOnly
+      ? await hash(k + JSON.stringify(result.passages))
+      : k;
     const record = {
       ...result,
-      id: k,
+      id,
       place: place.id,
       style: opts.style,
       language: opts.language,
@@ -189,7 +249,8 @@ export class WalkStore extends DurableObject {
       );
       return { ...record, unanswered: true };
     }
-    this.save(k, JSON.stringify(record), DAY);
+    this.save(id, JSON.stringify(record), DAY);
+    if (id !== k) this.save(k, JSON.stringify(record), 10 * 60 * 1000);
     return record;
   }
   async audio(k, client) {

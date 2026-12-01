@@ -62,9 +62,9 @@ async function mappedIntroduction(place, lang) {
       "https://api.openstreetmap.org/api/0.6/" + path + ".json",
       { signal: AbortSignal.timeout(3000) },
     );
-    if (!r.ok) return null;
+    if (!r.ok) throw Error("Map lookup unavailable");
     const tags = (await r.json()).elements[0]?.tags;
-    if (!tags?.name) return null;
+    if (!tags?.name) throw Error("Missing map name");
     const vocab = {
       monument:["a monument","un monumento","un monument"],museum:["a museum","un museo","un musée"],
       plaque:["a memorial plaque","una placa conmemorativa","une plaque commémorative"],
@@ -93,7 +93,9 @@ async function mappedIntroduction(place, lang) {
       ],
     };
   } catch {
-    return null;
+    if(!place.name || !place.address)return null;
+    const text={es:`Esta parada de tu ruta es «${place.name}», en ${place.address}. Por ahora solo está disponible su ubicación en el mapa.`,en:`This stop on your walk is ${place.name}, in ${place.address}. Only its map location is available for now.`,fr:`Cette étape de votre parcours est « ${place.name} », à ${place.address}. Seule sa position sur la carte est disponible pour le moment.`}[lang];
+    return {mapOnly:true,method:"Saved map location · historical research unavailable",passages:[{text,sources:[{title:"OpenStreetMap · "+place.name,url:"https://www.openstreetmap.org/"+path,evidence:place.name}]}]};
   }
 }
 export class WalkStore extends DurableObject {

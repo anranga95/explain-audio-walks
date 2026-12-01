@@ -64,26 +64,18 @@ async function mappedIntroduction(place, lang) {
     );
     if (!r.ok) return null;
     const tags = (await r.json()).elements[0]?.tags;
-    if (
-      !tags?.name ||
-      tags.historic !== "memorial" ||
-      tags.memorial !== "plaque"
-    )
-      return null;
-    const text = {
-      es:
-        "En este punto del recorrido, OpenStreetMap identifica una placa conmemorativa con el nombre «" +
-        tags.name +
-        "». Busca la inscripción en la placa. El mapa confirma el tipo de monumento, pero ofrece pocos detalles sobre su historia.",
-      en:
-        "OpenStreetMap identifies this stop as a memorial plaque named “" +
-        tags.name +
-        "”. Look for the inscription on the plaque. The map confirms the kind of memorial here and gives little detail about its history.",
-      fr:
-        "OpenStreetMap signale ici une plaque commémorative nommée « " +
-        tags.name +
-        " ». Cherchez son inscription. La carte confirme le type de monument et donne peu de détails sur son histoire.",
-    }[lang];
+    if (!tags?.name) return null;
+    const vocab = {
+      monument:["a monument","un monumento","un monument"],museum:["a museum","un museo","un musée"],
+      plaque:["a memorial plaque","una placa conmemorativa","une plaque commémorative"],
+      memorial:["a memorial","un memorial","un mémorial"],park:["a park","un parque","un parc"],
+      artwork:["a work of public art","una obra de arte","une œuvre d’art"],gallery:["a gallery","una galería","une galerie"]
+    };
+    const kind=tags.memorial==="plaque"?"plaque":(tags.historic||tags.tourism||tags.leisure);
+    const labels=Object.hasOwn(vocab,kind)?vocab[kind]:["a mapped landmark","un punto de interés","un point d’intérêt"];
+    const detail=[["architect",["Architect","Arquitecto","Architecte"]],["artist_name",["Artist","Artista","Artiste"]],["start_date",["Date recorded for the landmark","Fecha que figura en el mapa","Date indiquée sur la carte"]]].filter(([key])=>tags[key]);
+    const idx={en:0,es:1,fr:2}[lang];
+    const text=[`OpenStreetMap lists “${tags.name}” as ${labels[0]}.`,`OpenStreetMap identifica «${tags.name}» como ${labels[1]}.`,`OpenStreetMap répertorie « ${tags.name} » comme ${labels[2]}.`][idx]+" "+detail.map(([key,names])=>names[idx]+": "+tags[key]+".").join(" ");
     return {
       mapOnly: true,
       method: "Short map introduction · historical research unavailable",
@@ -94,7 +86,7 @@ async function mappedIntroduction(place, lang) {
             {
               title: "OpenStreetMap · " + tags.name,
               url: "https://www.openstreetmap.org/" + path,
-              evidence: "historic=memorial · memorial=plaque",
+              evidence: ["name","historic","memorial","tourism","leisure",...detail.map(([k])=>k)].filter(k=>tags[k]).map(k=>k+"="+tags[k]).join(" · "),
             },
           ],
         },
